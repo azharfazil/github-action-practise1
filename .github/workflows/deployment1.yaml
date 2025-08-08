@@ -1,0 +1,28 @@
+name: Practise github actions 1
+on: push
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Lint
+        run: npm run lint
+
+      - name: Run Tests
+        run: npm run test
+
+      - name: Build Project
+        run: npm run build
+
+      - name: Deploy Code
+        run: |
+          echo "Deploying code..."
+          # Add your deployment commands here
+          # For example, you might use rsync, scp, or a cloud provider's CLI tool
+          echo "Code deployed successfully!"
+
